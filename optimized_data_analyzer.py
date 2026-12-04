@@ -44,8 +44,7 @@ class OptimizedDataAnalyzer:
 
     WINDOW_SIZE = 20
 
-    def __init__(self, data_size: int = 1000, use_numpy: bool = True,
-                 seed: int = 42):
+    def __init__(self, data_size: int = 1000, use_numpy: bool = True, seed: int = 42):
         if data_size <= 0:
             raise ValueError("data_size должен быть положительным")
         self.data_size = data_size
@@ -97,12 +96,11 @@ class OptimizedDataAnalyzer:
         q1 = values[int(0.25 * (n - 1))]
         q3 = values[int(0.75 * (n - 1))]
         iqr = q3 - q1
-        outliers = sum(1 for x in values
-                       if x < q1 - 1.5 * iqr or x > q3 + 1.5 * iqr)
+        outliers = sum(1 for x in values if x < q1 - 1.5 * iqr or x > q3 + 1.5 * iqr)
         return AnalysisResult(
             mean=mean,
             median=median,
-            std_dev=variance ** 0.5,
+            std_dev=variance**0.5,
             variance=variance,
             min_val=values[0],
             max_val=values[-1],
@@ -139,12 +137,14 @@ class OptimizedDataAnalyzer:
         found = []
         for index in chosen:
             i, j = pairs[int(index)]
-            first = self.data[i * window:(i + 1) * window]
-            second = self.data[j * window:(j + 1) * window]
-            found.append({
-                "pair": (i, j),
-                "correlation": self._calculate_correlation(first, second),
-            })
+            first = self.data[i * window : (i + 1) * window]
+            second = self.data[j * window : (j + 1) * window]
+            found.append(
+                {
+                    "pair": (i, j),
+                    "correlation": self._calculate_correlation(first, second),
+                }
+            )
 
         found.sort(key=lambda item: abs(item["correlation"]), reverse=True)
         self._last_correlations = found[:10]
@@ -162,8 +162,7 @@ class OptimizedDataAnalyzer:
             },
             "statistics": statistics.to_dict(),
             "top_correlations": [
-                {"pair": list(item["pair"]),
-                 "correlation": item["correlation"]}
+                {"pair": list(item["pair"]), "correlation": item["correlation"]}
                 for item in correlations
             ],
         }
