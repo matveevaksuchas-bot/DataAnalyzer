@@ -44,7 +44,9 @@ class OptimizedDataAnalyzer:
 
     WINDOW_SIZE = 20
 
-    def __init__(self, data_size: int = 1000, use_numpy: bool = True, seed: int = 42):
+    def __init__(
+        self, data_size: int = 1000, use_numpy: bool = True, seed: int = 42
+    ):
         if data_size <= 0:
             raise ValueError("data_size должен быть положительным")
         self.data_size = data_size
@@ -96,7 +98,9 @@ class OptimizedDataAnalyzer:
         q1 = values[int(0.25 * (n - 1))]
         q3 = values[int(0.75 * (n - 1))]
         iqr = q3 - q1
-        outliers = sum(1 for x in values if x < q1 - 1.5 * iqr or x > q3 + 1.5 * iqr)
+        outliers = sum(
+            1 for x in values if x < q1 - 1.5 * iqr or x > q3 + 1.5 * iqr
+        )
         return AnalysisResult(
             mean=mean,
             median=median,
@@ -162,7 +166,10 @@ class OptimizedDataAnalyzer:
             },
             "statistics": (statistics.to_dict()),
             "top_correlations": [
-                {"pair": list(item["pair"]), "correlation": item["correlation"]}
+                {
+                    "pair": list(item["pair"]),
+                    "correlation": item["correlation"],
+                }
                 for item in correlations
             ],
         }
