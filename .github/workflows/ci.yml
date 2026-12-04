@@ -27,9 +27,10 @@ jobs:
           pip install -r requirements.txt
           pip install black flake8
 
-      - name: Run tests
-        run: |
-          pytest --cov=optimized_data_analyzer --cov-report=xml
+      -- name: Run tests
+    run: |
+      export PYTHONPATH= (pwd)
+      pytest --cov=optimized_data_analyzer --cov-report=xml
 
       - name: Check code formatting
         run: |
