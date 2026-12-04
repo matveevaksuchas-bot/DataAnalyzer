@@ -141,8 +141,8 @@ class OptimizedDataAnalyzer:
         found = []
         for index in chosen:
             i, j = pairs[int(index)]
-            first = self.data[i * window : (i + 1) * window]
-            second = self.data[j * window : (j + 1) * window]
+            first = self.data[i * window :(i + 1) * window]
+            second = self.data[j * window :(j + 1) * window]
             found.append(
                 {
                     "pair": (i, j),
